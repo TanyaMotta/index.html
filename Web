@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Star Hair & Beauty | London</title>
+  <meta name="description" content="Star Hair & Beauty — hair, colour, keratin & advanced skincare. Book online in minutes." />
+  <meta property="og:title" content="Star Hair & Beauty" />
+  <meta property="og:description" content="Hair, colour, keratin & advanced skincare. Book online in minutes." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#111827" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/logo-star.png">
+  <style>
+    :root{
+      --bg:#0b0e14; --elev:#111827; --muted:#94a3b8; --text:#e5e7eb; --brand:#eab308; --accent:#f59e0b; --ring:rgba(234,179,8,.4);
+      --card:#0f172a; --card2:#10151f; --glass:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(250,204,21,.08),transparent),
+                   radial-gradient(900px 500px at -10% 10%,rgba(59,130,246,.06),transparent),var(--bg);
+         color:var(--text);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92vw);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(90deg,var(--brand),var(--accent));
+         color:#111827;padding:.9rem 1.25rem;border-radius:999px;font-weight:600;box-shadow:0 10px 24px rgba(234,179,8,.25);
+         transition:transform .15s ease, filter .2s}
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+    .pill{display:inline-block;border:1px solid rgba(255,255,255,.14);padding:.35rem .7rem;border-radius:999px;color:var(--muted);font-size:.85rem}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(8px);background:linear-gradient(180deg,rgba(0,0,0,.4),transparent);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .logo{display:flex;align-items:center;gap:.9rem}
+    .logo img{width:56px;height:56px;object-fit:contain}
+    .brand-text{font-family:"Playfair Display",serif;font-size:1.5rem;letter-spacing:.5px}
+    nav a{opacity:.85;padding:.6rem .8rem;border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,.06);opacity:1}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:1.5rem;align-items:center;padding:4rem 0 2rem}
+    .hero h1{font-family:"Playfair Display",serif;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.05;margin:.2rem 0 1rem}
+    .hero p{color:var(--muted);font-size:1.05rem}
+
+    /* Sections */
+    section{padding:3.5rem 0}
+    h2{font-family:"Playfair Display",serif;font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 1.1rem}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:1rem}
+    .grid.services{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1rem}
+    .card h3{margin:.4rem 0 .3rem}
+    .price{margin-left:auto;font-weight:700;color:#fde68a}
+    .row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+
+    /* Price table */
+    table{width:100%;border-collapse:collapse;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+    th,td{padding:1rem;border-bottom:1px solid rgba(255,255,255,.06)}
+    th{text-align:left;background:rgba(255,255,255,.04)}
+
+    /* Gallery */
+    .masonry{columns:3 240px;column-gap:12px}
+    .masonry img{margin:0 0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+
+    /* Products */
+    .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+    /* Testimonials */
+    .quote{font-family:"Playfair Display",serif;font-size:1.2rem}
+    .slider{display:flex;gap:1rem;overflow:auto;scroll-snap-type:x mandatory;padding-bottom:.2rem}
+    .slide{scroll-snap-align:start;min-width:320px}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:2rem 0;color:var(--muted)}
+
+    @media (max-width: 900px){
+      .grid.services,.products{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Header / Navigation ====== -->
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="Star Hair & Beauty Home">
+        <img src="/assets/logo-star.png" alt="Star Hair & Beauty logo" />
+        <strong class="brand-text">Star Hair & Beauty</strong>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#prices">Prices</a>
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <main id="top" class="container hero">
+    <div>
+      <span class="pill">London • Since 2005</span>
+      <h1>Star Hair & Beauty</h1>
+      <p class="muted">Cuts & colour • Brazilian blow dry • Advanced skincare (PRP, Obagi & Dermalogica)</p>
+      <div class="row" style="margin-top:1.2rem">
+        <a href="#booking" class="btn">Book an appointment</a>
+        <a href="#services" class="btn secondary">Explore services</a>
+      </div>
+      <div class="row" style="margin-top:1.2rem">
+        <span class="pill">Open Tue–Sun · 10:00–19:00</span>
+        <span class="pill">Call: <a href="tel:+447533446959">+44 7533446959</a></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ====== Services (edited) ====== -->
+  <section id="services">
+    <div class="container">
+      <h2>Popular services</h2>
+      <div class="grid services" style="margin-top:1rem">
+        <article class="card">
+          <div class="row"><h3>Cut & Blow Dry</h3><span class="price">£45</span></div>
+          <p class="muted">Tailored wash, cut and blow‑dry with styling to suit your lifestyle.</p>
+        </article>
+        <article class="card">
+          <div class="row"><h3>Half Head Highlights</h3><span class="price">£80</span></div>
+          <p class="muted">Natural brightness and dimension with toner and gloss finish.</p>
+        </article>
+        <article class="card">
+          <div class="row"><h3>Full Head Highlights</h3><span class="price">£100</span></div>
+          <p class="muted">Lighten and brighten from root to tip with a seamless blend.</p>
+        </article>
+        <article class="card">
+          <div class="row"><h3>Brazilian Blow Dry / Keratin</h3><span class="price">£150</span></div>
+          <p class="muted">Long‑lasting smoothness, shine and humidity control.</p>
+        </article>
+        <article class="card">
+          <div class="row"><h3>PRP (Mesotherapy)</h3><span class="price">£150</span></div>
+          <p class="muted">Platelet‑rich plasma to stimulate follicles and scalp rejuvenation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Price List (single price per service) ====== -->
+  <section id="prices">
+    <div class="container">
+      <h2>Price list</h2>
+      <div class="card" style="margin-top:1rem">
+        <table aria-label="Price list">
+          <thead>
+            <tr><th>Service</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Cut & Blow Dry</td><td>£45</td></tr>
+            <tr><td>Half Head Highlights</td><td>£80</td></tr>
+            <tr><td>Full Head Highlights</td><td>£100</td></tr>
+            <tr><td>Brazilian Blow Dry / Keratin</td><td>£150</td></tr>
+            <tr><td>PRP (Mesotherapy)</td><td>£150</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin:.8rem 1rem 0">* Patch test required for colour/tint 48 hours before service.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Products (copy tweaked) ====== -->
+  <section id="products">
+    <div class="container">
+      <h2>Shop our products</h2>
+      <p class="muted">Professional skincare from Obagi® and Dermalogica®.</p>
+      <div class="grid products" style="margin-top:1rem">
+        <article class="card">
+          <img alt="Obagi range" src="/assets/obagi.jpg">
+          <h3>Obagi Medical</h3>
+          <p class="muted">Targeted systems for pigmentation, texture and fine lines. Ask us for personalised routines.</p>
+        </article>
+        <article class="card">
+          <img alt="Dermalogica range" src="/assets/dermalogica.jpg">
+          <h3>Dermalogica</h3>
+          <p class="muted">Iconic, skin‑barrier friendly formulas for daily care and professional results at home.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Gallery ====== -->
+  <section id="gallery">
+    <div class="container">
+      <h2>Gallery</h2>
+      <p class="muted">Real results from our chair and treatment room.</p>
+      <div class="masonry" style="margin-top:1rem">
+        <img alt="Obagi kit" src="/assets/WhatsApp Image 2025-11-11 at 20.00.18.jpeg" />
+        <img alt="Obagi Blue Peel before/after" src="/assets/WhatsApp Image 2025-11-11 at 20.00.19.jpeg" />
+        <img alt="Dermalogica lineup" src="/assets/WhatsApp Image 2025-11-11 at 20.00.19 (1).jpeg" />
+        <img alt="Balayage before after" src="/assets/WhatsApp Image 2025-11-11 at 20.01.33.jpeg" />
+        <img alt="Nanokeratin before after" src="/assets/WhatsApp Image 2025-11-11 at 20.01.33 (1).jpeg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Testimonials (with name edited) ====== -->
+  <section>
+    <div class="container">
+      <h2>Clients say…</h2>
+      <div class="slider" aria-label="Testimonials">
+        <figure class="card slide">
+          <blockquote class="quote">“Best highlights I’ve had in London. The blend is seamless and glossy.”</blockquote>
+          <figcaption class="muted">— Layla A.</figcaption>
+        </figure>
+        <figure class="card slide">
+          <blockquote class="quote">“They actually listen and teach you how to style it at home. Game‑changer.”</blockquote>
+          <figcaption class="muted">— Lakya M.</figcaption>
+        </figure>
+        <figure class="card slide">
+          <blockquote class="quote">“Keratin left my hair smooth for months — mornings are so much faster now.”</blockquote>
+          <figcaption class="muted">— Hannah R.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Booking (no preferred staff) ====== -->
+  <section id="booking">
+    <div class="container">
+      <h2>Book online</h2>
+      <p class="muted">Choose a date and we’ll confirm by email or WhatsApp. No payment is taken now.</p>
+      <div class="card" style="margin-top:1rem">
+        <form id="bookingForm" aria-label="Booking form">
+          <div>
+            <label for="name">Full name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+          </div>
+          <div>
+            <label for="phone">Phone / WhatsApp</label>
+            <input id="phone" name="phone" inputmode="tel" placeholder="07…" required />
+          </div>
+          <div class="full">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Select…</option>
+              <option>Cut & Blow Dry</option>
+              <option>Half Head Highlights</option>
+              <option>Full Head Highlights</option>
+              <option>Brazilian Blow Dry / Keratin</option>
+              <option>PRP (Mesotherapy)</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div>
+            <label for="time">Time</label>
+            <input id="time" name="time" type="time" required />
+          </div>
+          <div class="full">
+            <label for="notes">Notes (hair goals, allergies, etc.)</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Tell us anything we should know…"></textarea>
+          </div>
+          <div class="row full" style="justify-content:space-between;align-items:center">
+            <button type="submit" class="btn">Request booking</button>
+            <a href="https://wa.me/447533446959" class="btn secondary" aria-label="Message on WhatsApp">Or WhatsApp us →</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Contact (address & phone updated) ====== -->
+  <section id="contact">
+    <div class="container">
+      <h2>Find us</h2>
+      <div class="grid" style="grid-template-columns:1.2fr .8fr;gap:1rem">
+        <div class="card">
+          <h3>Ealing, London</h3>
+          <p class="muted">3 Madeley Court, W5 2LD • Tue–Sun 10:00–19:00</p>
+          <p class="row"><a class="btn" href="https://maps.google.com/?q=3+Madeley+Court+W5+2LD" target="_blank" rel="noreferrer">Open in Maps</a>
+            <a class="btn secondary" href="tel:+447533446959">Call +44 7533446959</a></p>
+        </div>
+        <div class="card">
+          <h3>Policies</h3>
+          <ul>
+            <li>24‑hour cancellation window.</li>
+            <li>Patch tests required for colour/tint/lift 48h before.</li>
+            <li>Late arrivals over 10 minutes may be rescheduled.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container row" style="justify-content:space-between">
+      <p>© <span id="year"></span> Star Hair & Beauty. All rights reserved.</p>
+      <p class="row" style="gap:.8rem">
+        <a aria-label="Instagram" href="#" title="Instagram" class="pill">IG</a>
+        <a aria-label="TikTok" href="#" title="TikTok" class="pill">TT</a>
+        <a aria-label="Email" href="mailto:hello@starhairbeauty.co.uk" class="pill">Email</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this).entries());
+      const subject = encodeURIComponent(`Booking request: ${data.service || 'Service'} — ${data.date} ${data.time}`);
+      const body = encodeURIComponent([
+        `Name: ${data.name}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email}`,
+        `Service: ${data.service}`,
+        `Date: ${data.date}`,
+        `Time: ${data.time}`,
+        `Notes: ${data.notes || '-'}`,
+      ].join('\n'));
+      const to = 'hello@starhairbeauty.co.uk';
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
+  </script>
+
+</body>
+</html>
